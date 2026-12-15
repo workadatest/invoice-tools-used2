@@ -34,7 +34,8 @@ export function addTax(cents, ratePercent) {
 }
 
 export function invoiceTotal(lines, { discountPercent = 0, taxPercent = 0 } = {}) {
-  return applyDiscount(addTax(subtotal(lines), taxPercent), discountPercent);
+  const afterDiscount = applyDiscount(subtotal(lines), discountPercent);
+  return addTax(afterDiscount, taxPercent);
 }
 
 export function formatCents(cents, currency = "USD") {
